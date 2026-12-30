@@ -1,7 +1,7 @@
 # Selection, clipboard and undo: Shift+arrows, Ctrl+A/C/X/V/Z, Ctrl+End;
 # and brackets that close themselves.
 # Checks the text through Ctrl+D dumps. Run with:
-#   ./tools/rp6502-emu build/llvm-mos/release/RPStrudel.rp6502 --mute --script tests/clipboard.script
+#   build/llvm-mos/release/RPStrudel/rp6502-emu build/llvm-mos/release/RPStrudel/RPStrudel.rp6502 --mute --script tests/clipboard.script
 run 60
 # 1. copy a line and paste it after itself
 key end+ctrl

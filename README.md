@@ -221,18 +221,18 @@ isn't missed while a cycle is being worked out.
 ```sh
 cmake --preset llvm-mos/Release
 cmake --build --preset llvm-mos/Release
-./tools/rp6502-emu build/llvm-mos/release/RPStrudel.rp6502
+build/llvm-mos/release/RPStrudel/rp6502-emu build/llvm-mos/release/RPStrudel/RPStrudel.rp6502
 ```
 
 ## Tests
 
 ```sh
 make -C tests/host        # pattern engine vs Strudel, on the Mac
-./tools/rp6502-emu build/llvm-mos/release/RPStrudel.rp6502 --mute --script tests/smoke.script
-./tools/rp6502-emu build/llvm-mos/release/RPStrudel.rp6502 --mute --script tests/editor.script
-./tools/rp6502-emu build/llvm-mos/release/RPStrudel.rp6502 --mute --script tests/keys.script
-./tools/rp6502-emu build/llvm-mos/release/RPStrudel.rp6502 --mute --script tests/functions.script
-./tools/rp6502-emu build/llvm-mos/release/RPStrudel.rp6502 --mute --script tests/clipboard.script
+build/llvm-mos/release/RPStrudel/rp6502-emu build/llvm-mos/release/RPStrudel/RPStrudel.rp6502 --mute --script tests/smoke.script
+build/llvm-mos/release/RPStrudel/rp6502-emu build/llvm-mos/release/RPStrudel/RPStrudel.rp6502 --mute --script tests/editor.script
+build/llvm-mos/release/RPStrudel/rp6502-emu build/llvm-mos/release/RPStrudel/RPStrudel.rp6502 --mute --script tests/keys.script
+build/llvm-mos/release/RPStrudel/rp6502-emu build/llvm-mos/release/RPStrudel/RPStrudel.rp6502 --mute --script tests/functions.script
+build/llvm-mos/release/RPStrudel/rp6502-emu build/llvm-mos/release/RPStrudel/RPStrudel.rp6502 --mute --script tests/clipboard.script
 ```
 
 `tests/editor.script` types code, presses Ctrl+Enter, and checks the

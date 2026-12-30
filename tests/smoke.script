@@ -1,6 +1,6 @@
 # Smoke test: a program plays through the pattern engine, keys the
 # OPL2 voices, Esc stops them and Ctrl+Enter starts them again. Run with:
-#   ./tools/rp6502-emu build/llvm-mos/release/RPStrudel.rp6502 --mute --script tests/smoke.script
+#   build/llvm-mos/release/RPStrudel/rp6502-emu build/llvm-mos/release/RPStrudel/RPStrudel.rp6502 --mute --script tests/smoke.script
 
 run 100
 key end+ctrl

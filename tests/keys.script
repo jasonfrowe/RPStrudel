@@ -1,7 +1,7 @@
 # Key test: arrows whose escape sequence is split across frames (as real
 # hardware can deliver them), and a held arrow key, which must not make the
 # music late. Run with:
-#   ./tools/rp6502-emu build/llvm-mos/release/RPStrudel.rp6502 --mute --script tests/keys.script
+#   build/llvm-mos/release/RPStrudel/rp6502-emu build/llvm-mos/release/RPStrudel/RPStrudel.rp6502 --mute --script tests/keys.script
 
 run 60
 # ESC, then "[B" a frame later: Down, not "[B" typed

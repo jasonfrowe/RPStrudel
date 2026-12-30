@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.21)
+cmake_minimum_required(VERSION 3.28)
 
 include(${CMAKE_CURRENT_LIST_DIR}/tools/rp6502.cmake)
 
@@ -7,7 +7,7 @@ project(RPStrudel C ASM)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
 add_executable(RPStrudel)
-rp6502_map(RPStrudel src/xram.h "XRAM_.*")
+rp6502_align(RPStrudel "XRAM_.*")
 
 # OPL2 patches and sound names, loaded into XRAM.
 set(PATCHES_BIN ${CMAKE_CURRENT_BINARY_DIR}/patches.bin)
@@ -27,14 +27,15 @@ target_link_options(RPStrudel PRIVATE -T ${CMAKE_CURRENT_SOURCE_DIR}/src/rpstrud
 set_property(TARGET RPStrudel APPEND PROPERTY LINK_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/src/rpstrudel.ld)
 get_filename_component(MOS_BIN "${CMAKE_C_COMPILER}" DIRECTORY)
 find_program(LLVM_OBJCOPY llvm-objcopy HINTS "${MOS_BIN}" REQUIRED)
-add_custom_command(TARGET RPStrudel POST_BUILD
-    COMMAND "${LLVM_OBJCOPY}" -O binary --only-section=.ovl_parse RPStrudel.elf parse.ovl
-    COMMAND "${LLVM_OBJCOPY}" -O binary --only-section=.ovl_query RPStrudel.elf query.ovl
-    VERBATIM
-)
-rp6502_byproducts(RPStrudel parse.ovl query.ovl)
-rp6502_asset(RPStrudel parse.ovl ${CMAKE_CURRENT_BINARY_DIR}/parse.ovl)
-rp6502_asset(RPStrudel query.ovl ${CMAKE_CURRENT_BINARY_DIR}/query.ovl)
+foreach(ovl parse query)
+    set(out ${CMAKE_CURRENT_BINARY_DIR}/${ovl}.ovl)
+    add_custom_command(TARGET RPStrudel POST_BUILD
+        COMMAND "${LLVM_OBJCOPY}" -O binary --only-section=.ovl_${ovl} $<TARGET_FILE:RPStrudel>.elf ${out}
+        BYPRODUCTS ${out}
+        VERBATIM
+    )
+    rp6502_byproduct(RPStrudel ${ovl}.ovl ${out})
+endforeach()
 
 rp6502_executable(RPStrudel DATA default RESET default)
 rp6502_web(RPStrudel CONFIG [[

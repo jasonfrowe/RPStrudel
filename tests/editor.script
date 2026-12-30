@@ -1,6 +1,6 @@
 # Editor test: type code, Ctrl+Enter, and check the screen. Ctrl+D writes
 # the screen's text to the console, where expect can find it. Run with:
-#   ./tools/rp6502-emu build/llvm-mos/release/RPStrudel.rp6502 --mute --script tests/editor.script
+#   build/llvm-mos/release/RPStrudel/rp6502-emu build/llvm-mos/release/RPStrudel/RPStrudel.rp6502 --mute --script tests/editor.script
 
 run 60
 # to the empty last line of the starting text

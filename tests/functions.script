@@ -1,6 +1,6 @@
 # Milestone 4 functions, typed into the editor on the Picocomputer (this
 # also runs the parser and query overlays). Run with:
-#   ./tools/rp6502-emu build/llvm-mos/release/RPStrudel.rp6502 --mute --script tests/functions.script
+#   build/llvm-mos/release/RPStrudel/rp6502-emu build/llvm-mos/release/RPStrudel/RPStrudel.rp6502 --mute --script tests/functions.script
 
 run 60
 key pagedown
